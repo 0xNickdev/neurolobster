@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 W = Path(__file__).resolve().parent
-SITE = "https://neurolobster.vercel.app"
+SITE = "https://neurolobster-eight.vercel.app"
 paper = (W / "paper.html").read_text()
 v = lambda n: f"web/{n}?v={hashlib.sha256((W / n).read_bytes()).hexdigest()[:8]}"  # new content, new URL
 

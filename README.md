@@ -7,7 +7,7 @@ A simulated American lobster (*Homarus americanus*) with two separate neural rhy
 
 ![The simulated lobster and its recorded trial](docs/hero.png)
 
-**Demo: [neurolobster.vercel.app](https://neurolobster.vercel.app)** · [Open the simulation](https://neurolobster.vercel.app/lab) · [Take the lobster apart](https://neurolobster.vercel.app/lab?mode=explore) · [Read the study](https://neurolobster.vercel.app/lab#study) · [@johnnny_0x on X](https://x.com/johnnny_0x)
+**Demo: [neurolobster-eight.vercel.app](https://neurolobster-eight.vercel.app)** · [Open the simulation](https://neurolobster-eight.vercel.app/lab) · [Take the lobster apart](https://neurolobster-eight.vercel.app/lab?mode=explore) · [Read the study](https://neurolobster-eight.vercel.app/lab#study) · [@johnnny_0x on X](https://x.com/johnnny_0x)
 
 The study is a preprint-style report and has not been peer reviewed.
 
@@ -73,6 +73,6 @@ MIT License · © 2025–2027 NeuroLobster Lab
   title   = {NeuroLobster: pyloric and walking rhythms in a simulated Homarus americanus},
   version = {2.0.0},
   year    = {2027},
-  url     = {https://neurolobster.vercel.app}
+  url     = {https://neurolobster-eight.vercel.app}
 }
 ```
