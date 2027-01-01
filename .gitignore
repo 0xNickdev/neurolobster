@@ -28,3 +28,4 @@ setup_repo.sh
 README_old.md
 .vercel
 legacy/
+.venv/
