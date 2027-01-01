@@ -65,7 +65,7 @@ Version 1 made stronger claims. They did not hold when replayed; see `CHANGELOG.
 
 ## License and citation
 
-MIT License · © 2025–2027 NeuroLobster Lab
+[MIT License](LICENSE) · © 2025–2027 NeuroLobster Lab
 
 ```bibtex
 @software{neurolobster2027,
