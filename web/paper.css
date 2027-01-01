@@ -1,0 +1,41 @@
+.paper{--w:720px;position:relative;background:#fafefd;font:400 17px/1.65 Inter,system-ui,sans-serif;color:var(--ink);padding:0 24px}
+.paper ::selection{background:#ffd9d0}
+.paper nav{position:sticky;top:0;z-index:5;margin:0 -24px;padding:0 24px;background:rgba(250,254,253,.94);border-bottom:1px solid var(--line);display:flex;gap:4px 22px;overflow-x:auto;font-size:14px;white-space:nowrap}
+.paper nav a{color:var(--mid);text-decoration:none;padding:14px 0;border-bottom:2px solid transparent}
+.paper nav a:hover,.paper nav a.on{color:var(--ink);border-color:var(--coral)}
+.paper header{max-width:1080px;margin:0 auto;padding:88px 0 40px}
+.paper header h2{font-size:clamp(32px,4.6vw,56px);line-height:1.08;letter-spacing:-.025em;font-weight:700;margin:0;max-width:19ch;text-wrap:balance}
+.paper header p{color:var(--mid);font-size:15px;margin-top:22px;max-width:70ch}
+.abs{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:56px;padding:32px 0 24px;border-top:1px solid var(--line)}
+.abs p{font-size:19px;line-height:1.6}
+.abs dl{font-size:15px;align-self:start}
+.abs dt{color:var(--mid)}
+.abs dd{font-size:26px;font-weight:600;letter-spacing:-.015em;line-height:1.25;margin-bottom:18px}
+.paper section.s{max-width:var(--w);margin:0 auto;padding:56px 0 0;scroll-margin-top:48px}
+.paper h3{font-size:28px;line-height:1.2;letter-spacing:-.018em;font-weight:650;margin-bottom:16px;text-wrap:balance}
+.paper h4{font-size:18px;font-weight:600;margin:32px 0 8px}
+.paper .s p,.paper .s ul,.paper .s ol{margin-bottom:16px}
+.paper .s ul,.paper .s ol{padding-left:22px}
+.paper .s li{margin-bottom:7px}
+.paper a{color:#0b6f63}
+.paper code{font-family:'JetBrains Mono',monospace;font-size:.86em}
+.paper pre{font:400 14px/1.7 'JetBrains Mono',monospace;background:#eff8f7;padding:20px 22px;overflow-x:auto;margin:0 0 18px}
+figure.f{width:min(1000px,calc(100vw - 48px));margin:32px 0 36px 50%;transform:translateX(-50%);border-top:1px solid var(--line);padding-top:18px;position:relative}
+figure.f .plot{position:relative}
+figure.f svg{display:block;width:100%;height:auto;overflow:visible}
+figure.f svg text{font:400 13px Inter,sans-serif;fill:#456b6d}
+figure.f svg text.h{font-weight:600;fill:var(--ink);font-size:14px}
+figcaption{font-size:14.5px;line-height:1.55;color:#456b6d;max-width:var(--w);margin:14px auto 0}
+figcaption b{color:var(--ink);font-weight:600}
+.leg{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--ink);margin-bottom:10px}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;line-height:1.45;padding:7px 10px;border-radius:4px;white-space:pre;opacity:0;z-index:4;transition:opacity .1s}
+.paper table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0 22px;font-variant-numeric:tabular-nums}
+.paper th{text-align:left;font-weight:600;border-bottom:1px solid var(--ink);padding:8px 12px 8px 0;vertical-align:bottom}
+.paper td{border-bottom:1px solid var(--line);padding:8px 12px 8px 0;vertical-align:top}
+.tw{overflow-x:auto}
+details{font-size:14.5px;margin:8px auto 0;max-width:var(--w)}
+summary{cursor:pointer;color:#0b6f63}
+.refs{font-size:15px;line-height:1.5}
+.paper footer{max-width:1080px;margin:72px auto 0;padding:24px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--mid);display:flex;gap:12px 32px;flex-wrap:wrap}
+@media(max-width:820px){.abs{grid-template-columns:1fr;gap:24px}.paper header{padding-top:56px}figure.f .plot{overflow-x:auto}figure.f svg{min-width:620px}}

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NeuroLobster: what keeps a lobster in step?</title>
+<meta name="description" content="A simulated lobster you can take apart. Click its nerves, stomach and legs, and see what keeps eight legs in step.">
+<link rel="canonical" href="https://neurolobster.vercel.app/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://neurolobster.vercel.app/">
+<meta property="og:title" content="NeuroLobster: what keeps a lobster in step?"><meta property="og:description" content="A simulated lobster you can take apart. Click its nerves, stomach and legs, and see what keeps eight legs in step.">
+<meta property="og:image" content="https://neurolobster.vercel.app/web/shots/card.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@johnnny_0x">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Crect width='10' height='10' fill='%23ff5a3c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="web/landing.css?v=1e65cc95">
+<link rel="preload" as="image" href="https://images.higgs.ai/?default=1&amp;output=webp&amp;url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261030_025250_100df7b8-31fd-4614-aa4a-c1b7d5b6b273.png&amp;w=1600&amp;q=85" crossorigin="anonymous" fetchpriority="high">
+</head>
+<body>
+<section class="hero" id="top">
+  <canvas id="dots" aria-hidden="true"></canvas>
+  <nav aria-label="Main">
+    <a class="brand" href="./"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 15c0-3 2-5 4-5s4 2 4 5v11c0 2-2 3-4 3s-4-1-4-3Z"/><path d="M17 29l-3 6h12l-3-6M16 16l-5-3M24 16l5-3M16 20l-6 1M24 20l6 1M16 24l-6 4M24 24l6 4"/><path d="M11 13C6 12 5 7 8 4c0 3 1 4 3 4 0-2 0-3-1-4 4 1 4 6 1 9ZM29 13c5-1 6-6 3-9 0 3-1 4-3 4 0-2 0-3 1-4-4 1-4 6-1 9Z"/></svg>NeuroLobster</a>
+    <a class="ln" href="lab.html?mode=explore">Simulation</a><a class="ln" href="#inside">Anatomy</a><a class="ln" href="#result">Result</a><a class="ln" href="lab.html#study">Study</a><a class="ln" href="https://github.com/0xNickdev/neurolobster">GitHub</a>
+    <a class="pill" href="https://x.com/johnnny_0x">Follow on X</a>
+  </nav>
+  <div class="copy">
+    <h1><span>What keeps a lobster</span>in step?</h1>
+    <p>We rebuilt its nerves and its body in simulation, then cut the links one at a time.</p>
+    <div class="cta"><a href="lab.html?mode=explore">Open the lobster</a></div>
+  </div>
+  <div class="built"><span>Built with</span><b>MuJoCo</b><b>Blender</b><b>three.js</b><b>NumPy</b><b>Numba</b></div>
+</section>
+
+<section class="two">
+  <h2>Watch it walk, or take it apart</h2>
+  <div class="pair">
+    <a href="lab.html"><img src="web/shots/tour.webp" width="1600" height="900" alt="The simulated lobster walking, surrounded by live readings" loading="lazy"><h3>Watch the tour</h3><p>A 25-second recorded walk. The camera opens the shell, the stomach, the nerves and a leg on its own.</p></a>
+    <a href="lab.html?part=stomach"><img src="web/shots/explore.webp" width="1600" height="900" alt="The lobster with its shell open and the stomach window showing" loading="lazy"><h3>Explore by hand</h3><p>Click any part and it opens. Click any window and it shows the recorded signal behind it.</p></a>
+  </div>
+</section>
+
+<section class="inside" id="inside">
+  <div class="pic" id="pic"><img src="web/shots/nerves.webp" width="1400" height="1050" alt="" loading="lazy"></div>
+  <div><h2>Every part opens</h2>
+  <ul id="partlist">
+    <li><a href="lab.html?part=nerves" data-s="nerves" class="on"><b>Nerve cord</b><span>Eight oscillators, one for each leg</span></a></li>
+    <li><a href="lab.html?part=stomach" data-s="stomach"><b>Stomach</b><span>Three cell groups firing in turn</span></a></li>
+    <li><a href="lab.html?part=leg" data-s="leg"><b>Leg</b><span>Three driven joints and a load sensor</span></a></li>
+    <li><a href="lab.html?part=brain" data-s="brain"><b>Brain</b><span>Drawn for anatomy, not simulated</span></a></li>
+    <li><a href="lab.html?part=carapace" data-s="carapace"><b>Carapace</b><span>Sculpted in Blender from 44 parts</span></a></li>
+    <li><a href="lab.html?part=apart" data-s="apart"><b>Everything</b><span>All assemblies apart, still walking</span></a></li>
+  </ul></div>
+</section>
+
+<section class="result" id="result">
+  <h2>Nerves keep it in step. The body barely helps.</h2>
+  <div class="rgrid">
+    <div class="bars" role="img" aria-label="Nerves only 0.05, Nerves + weak feedback 0.28, Body only 0.79, No link 0.79"><div class="bar" style="--c:#0f9d8a"><span>Nerves only</span><u><i style="width:4.3%"></i><s style="left:3.6%;width:1.6%"></s></u><b>0.05</b></div><div class="bar" style="--c:#0f9d8a"><span>Nerves + weak feedback</span><u><i style="width:25.0%"></i><s style="left:2.4%;width:53.6%"></s></u><b>0.28</b></div><div class="bar" style="--c:#ff5a3c"><span>Body only</span><u><i style="width:70.8%"></i><s style="left:44.7%;width:55.3%"></s></u><b>0.79</b></div><div class="bar" style="--c:#ff5a3c"><span>No link</span><u><i style="width:71.4%"></i><s style="left:53.4%;width:38.7%"></s></u><b>0.79</b></div><p class="note">Drift between neighbouring legs, in cycles per minute, when legs differ by 15%. Lower is better. Means of 10 simulated trials, lines show 95% intervals.</p></div>
+    <div class="say"><p>Real legs are never identical, so they fall out of step unless something links them. We gave each simulated leg a different natural pace and compared the links.</p><p>Links through the nerves held every leg in time. A link through the body alone did no better than no link.</p><p>Our first analysis said the opposite. A control experiment proved it wrong, and the study shows how.</p><a class="more" href="lab.html#study">Read the study</a></div>
+  </div>
+</section>
+
+<section class="follow">
+  <h2>Follow the experiment</h2>
+  <p>New results, failed ideas and lobster renders as they happen.</p>
+  <div><a class="pill inv" href="https://x.com/johnnny_0x"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>@johnnny_0x</a><a class="pill line" href="https://x.com/intent/post?text=A%20simulated%20lobster%20you%20can%20take%20apart&amp;url=https%3A%2F%2Fneurolobster.vercel.app">Share on X</a></div>
+</section>
+<footer><span>NeuroLobster. MIT License. A simulation study, not peer reviewed.</span><span><a href="lab.html">Simulation</a><a href="lab.html#study">Study</a><a href="https://github.com/0xNickdev/neurolobster">GitHub</a><a href="https://x.com/johnnny_0x">X</a></span></footer>
+
+<script type="module" src="web/landing.js?v=d887b513"></script>
+</body>
+</html>

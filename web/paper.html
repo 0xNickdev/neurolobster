@@ -1,0 +1,101 @@
+<article class="paper" id="study">
+<nav aria-label="Study sections"><a href="#abstract">Abstract</a><a href="#question">Question</a><a href="#stomach">Stomach rhythm</a><a href="#walking">Walking</a><a href="#control">Leg mismatch</a><a href="#gains">Gains</a><a href="#buoyancy">Buoyancy</a><a href="#loss">Leg loss</a><a href="#limits">Limits</a><a href="#methods">Methods</a><a href="#audit">Version 1</a><a href="#refs">References</a></nav>
+<header id="abstract"><h2>Nerves keep a simulated lobster in step. Its body barely helps.</h2>
+<p>A simulation study of a lobster with two separate neural rhythms. Preprint-style report, not peer reviewed. December 2026. Code, raw results and this page are in one repository.</p></header>
+<div class="abs"><p>Walking animals can coordinate their legs through nerves that link the leg circuits, or through forces that travel through the body. We separated the two in a simulated American lobster with eight legs, 24 driven joints and a load sensor in each foot. Linked only through the body, neighbouring legs drifted apart at 0.24 to 0.35 cycles per minute when the legs were nearly alike, slightly less than legs with no link at all. When the legs differed by 15%, the body made no measurable difference. Links through nerves held drift near 0.05 at every mismatch, but walking was a third slower. A weak dose of load feedback on top of the nerves recovered most of the speed. A strong dose made coordination unreliable. The same body carries an independent rebuild of the pyloric network, which drives the stomach and not the legs.</p>
+<dl><dt>Walking trials, 60 s each</dt><dd>838, none failed</dd><dt>Drift with nerves, any mismatch</dt><dd>0.05 cycles/min</dd><dt>Speed gained from weak feedback</dt><dd>3.3 to 4.3 cm/s</dd><dt>Pyloric networks in lobster order</dt><dd>19.5% <span style="font-size:15px;font-weight:400;color:#456b6d">published: 20.0%</span></dd></dl></div>
+
+<section class="s" id="question"><h3>Two rhythms that are often confused</h3>
+<p>The stomatogastric ganglion (STG) is among the best-studied circuits in neuroscience. It moves the lobster's stomach. It does not move the legs: walking rhythms arise in the thoracic ganglia of the ventral nerve cord [5, 6]. The first version of this project drove the legs from an STG model. This version keeps the two apart, as the animal does, and asks a question about the legs:</p>
+<p><b>How much of the coordination between legs needs nerves between legs, and how much can the body supply?</b></p>
+<p>A lobster is a useful case. Buoyancy cancels most of its weight, so the load signal that a land animal can rely on is much smaller under water.</p></section>
+
+<section class="s" id="stomach"><h3>The stomach rhythm matches the published model</h3>
+<p>We rewrote the three-cell pyloric network of Prinz, Bucher and Marder [1] from its equations: eight membrane currents per cell and seven inhibitory synapses. The original authors simulated 20,250,000 combinations of cells and synapse strengths. We drew 3,000 at random from the same grid.</p>
+<figure class="f" id="f1"><div class="plot" data-alt="Voltage traces of AB/PD, LP and PY bursting in turn"></div><figcaption><b>Figure 1. The pyloric network used in the body.</b> Eight seconds of simulated membrane voltage. AB/PD bursts first, then LP, then PY. Grey lines mark −60 mV.</figcaption></figure>
+<p>Of these, 19.5% burst in the lobster's order in every cycle (95% CI 18.1 to 21.0). The published share is 20.0%. A stricter test also requires 15 timing features to fall within two standard deviations of recordings from 99 lobsters. We found 2.8% (2.2 to 3.4) against 2.2% published, a slightly higher share that may reflect our burst detector.</p>
+<figure class="f" id="f2"><div class="plot" data-alt="Fifteen rhythm features of the model compared with recordings from 99 lobsters"></div><figcaption><b>Figure 2. Model rhythms against real lobsters.</b> Each row is one timing feature, scaled so that 0 is the mean of 99 <i>Homarus americanus</i> preparations [1]. The shaded band is ±2 s.d. The networks shown were selected for falling inside it, so the band is a criterion here and not a result.</figcaption></figure></section>
+
+<section class="s" id="walking"><h3>A walking controller with no gait written in</h3>
+<p>Each leg has its own small oscillator: one unit swings the leg forward, one pushes it back, and they inhibit each other. No gait is written into the controller, and there is no table of phase offsets. Two gains control everything that could coordinate the legs.</p>
+<ul><li><b>Feedback, k_fb.</b> A loaded foot holds its own leg in stance. The signal never leaves the leg.</li><li><b>Central coupling, k_c.</b> A swinging leg inhibits swing in its direct neighbours, through nerves.</li></ul>
+<figure class="f" id="f3"><div class="plot" data-alt="Footfall pattern of eight legs over ten seconds"></div><figcaption><b>Figure 3. Footfalls in the recorded trial at the top of this page.</b> Bars show when each foot carries load. L is left, R is right, and 1 is the front leg.</figcaption></figure>
+</section>
+
+<section class="s" id="control"><h3>The body alone cannot hold unequal legs together</h3>
+<p>No two legs are identical. We gave each leg its own natural drive and widened the spread from 0 to 15%. If something links the legs, they stay in step despite the difference. If nothing does, they drift.</p>
+<p>The key comparison is a lobster whose legs share no signal. Each leg there receives feedback computed from its own rhythm in place of its foot sensor, so any coordination that remains is chance.</p>
+<figure class="f" id="f5"><div class="plot" data-alt="Drift between neighbouring legs against leg mismatch for five kinds of link"></div><figcaption><b>Figure 4. Drift between neighbouring legs.</b> Zero means the legs stay in step. Points are means of 10 trials, bars are 95% intervals. Drift is not zero for identical unlinked legs because each circuit also carries noise.</figcaption></figure>
+<p>For spreads up to 6%, a link through the body lowered drift by 0.16 cycles per minute (95% CI 0.04 to 0.27, paired by seed). At 10% and 15% the interval includes zero. Nerves held drift near 0.05 throughout.</p>
+<p>Adding strong feedback to the nerves made things worse: at 15% spread, drift rose by 1.64 (0.63 to 2.82) compared with nerves alone. A likely reason is that each leg then follows its own foot more than its neighbours. Weak feedback had no detectable cost in drift, although single trials at 15% spread did slip, by up to 1.7.</p>
+<h4>A result we withdrew</h4>
+<p>Our first analysis said the opposite: that the body synchronises the legs. It scored how steady the timing between legs was over 20 s. The unlinked legs then scored almost as high (0.85 to 0.91) as the linked ones. Their rhythms were similar enough that 20 s was too short to see them separate. We replaced the measure with drift, lengthened the trials to 60 s and used new random seeds for this experiment.</p></section>
+
+<section class="s" id="gains"><h3>Weak feedback buys speed at little cost</h3>
+<figure class="f" id="f4"><div class="plot" data-alt="Heat maps of drift, gait consistency and speed across feedback and coupling gains"></div><figcaption><b>Figure 5. Sixteen combinations of the two gains.</b> Left: drift, lower is better. Centre: whether different starts reach the same timing; about 0.31 is expected by chance. Right: walking speed. Each cell is the mean of 8 trials.</figcaption></figure>
+<p>Nerves alone give one gait from every start and the slowest walking. Feedback alone is fast, but the gait depends on the start. With k_fb = 0.25 and k_c = 1, the lobster keeps one gait (consistency 1.00), drifts at 0.03 and walks at 4.2 cm/s, against 3.2 cm/s without feedback.</p>
+<p>Compare speeds between settings, not with real lobsters: they depend on joint limits that we set by hand.</p></section>
+
+<section class="s" id="buoyancy"><h3>A load sensor tuned for water fails with more weight</h3>
+<p>We assume that under water a lobster's legs carry about 12% of its weight. We varied that share from 3% to 100% and compared two sensors. The adaptive sensor rescales to the current weight. The fixed sensor stays calibrated for 12%.</p>
+<figure class="f" id="f6"><div class="plot" data-alt="Drift and speed against the share of body weight on the legs"></div><figcaption><b>Figure 6. Walking against effective weight.</b> Means of 10 trials with 95% intervals. The dashed line marks the calibration point, where the two sensors are identical. Lobsters that stopped have no drift value.</figcaption></figure>
+<p>With the fixed sensor, walking slowed from 4.3 to 2.3 cm/s when the legs carried 20% of body weight, and stopped in all 20 trials at 50% and above. The overloaded signal holds every leg in stance. With the adaptive sensor and nerves, the lobster walked at every weight.</p>
+<p>Adaptation has its own cost. At 3% of body weight it amplifies a tiny, irregular signal, and drift rose to 0.44 against 0.10 for the fixed sensor. This suggests a test in animals: change a lobster's effective weight with floats or small loads, and see whether step timing recovers over minutes. If it does, the load sense adapts.</p>
+<p>The stopping point follows from how we saturate the sensor, at twice its calibrated load. The direction of the effect is the prediction, not the exact weight.</p></section>
+
+<section class="s" id="loss"><h3>Losing legs</h3>
+<figure class="f" id="f7"><div class="plot" data-alt="Walking speed after leg loss for four kinds of link"></div><figcaption><b>Figure 7. Walking speed after leg loss.</b> Means of 10 trials with 95% intervals. L2 is the second left leg. Feedback gain is 0.5 where present.</figcaption></figure>
+<p>The lobster kept walking in all 160 trials. Feedback gives the fastest walking when intact and after losing one leg: 4.6 cm/s against 3.4 with nerves only. The order reverses when two neighbouring legs on one side are gone: 2.7 cm/s with feedback, 3.0 with nerves only. A likely cause, which we did not test, is that the remaining legs on that side carry more load and stay in stance longer.</p></section>
+
+
+<section class="s" id="limits"><h3>What this study does not show</h3>
+<ul><li><b>It is a model.</b> No animal was recorded here. The walking results are predictions to test, not findings about living lobsters.</li>
+<li><b>The walking circuit is abstract.</b> Sixteen rate units stand in for the thoracic ganglia. They are not identified neurons, and their parameters were set by hand.</li>
+<li><b>The body-only test used one gain.</b> The mismatch experiment ran at k_fb = 0.5. Other gains, or a stiffer body, could couple the legs more strongly.</li>
+<li><b>The brain is drawn, not simulated.</b> Speed, heading and the command to walk are set by us. So are the antennae, claws and tail in the 3D view.</li>
+<li><b>The two rhythms do not interact.</b> The pyloric network runs beside the walking controller. In the animal both receive descending and modulatory input.</li>
+<li><b>Muscles are position servos.</b> Real crustacean muscle is slower and elastic.</li>
+<li><b>The analysis was not preregistered.</b> Gains and measures were chosen while building the model.</li></ul>
+<h4>Earlier work, and what may be new</h4>
+<p>Lobster robots with neural pattern generators go back to at least 2004 [7, 8], and a machine lobster with eight legs was published in 2025 [9]. Coordination through load without neural links is known from hexapod and many-legged models [10, 11]. A crustacean network of four segmental ganglia exists without a body [12]. We found no earlier model that puts a conductance-based pyloric network and a load-coupled walking controller in one lobster body, or that varies buoyancy against load feedback. Our search covered arXiv and PubMed abstracts and was not systematic, so we make no claim to be first.</p></section>
+
+<section class="s" id="methods"><h3>Methods</h3>
+<div class="tw"><table><tr><th>Part</th><th>Model</th></tr>
+<tr><td>Pyloric network</td><td>Three cells, eight currents, calcium dynamics, seven graded synapses [1]. Exponential Euler, 0.05 ms. The period changes by less than 3% at half that step.</td></tr>
+<tr><td>Body</td><td>MuJoCo 4.2, 2 ms steps. Mass 0.58 kg, 24 position-controlled leg joints, six sprung abdominal joints, fluid drag of sea water. Buoyancy carries 87.6% of weight, assuming a density of 1.17 g/cm³.</td></tr>
+<tr><td>Walking controller</td><td>Eight half-centre oscillators after Matsuoka [4], updated every 2 ms. Natural drive varies by 5% (s.d.) between legs unless stated, plus membrane noise.</td></tr>
+<tr><td>Drift</td><td>Slope of the phase difference between two legs over 50 s, in cycles per minute, averaged over ten neighbouring pairs. Zero means the legs stay in step.</td></tr>
+<tr><td>Gait consistency</td><td>Length of the mean phase-difference vector across starts, for each pair. 1 means every start gives the same timing.</td></tr>
+<tr><td>Robustness</td><td>At k_fb = 0.25 and k_c = 0.75, speed changed by less than 2% with a time step of 0.5 ms and by at most 2% for friction from 0.5 to 1.3. A 5° slope cost 13%. Six trials each.</td></tr>
+<tr><td>Statistics</td><td>Means with 95% bootstrap intervals over seeds (6 to 10 per condition). The pyloric shares use Wilson intervals.</td></tr>
+<tr><td>3D model</td><td>Shell sculpted and baked in Blender from 44 procedural parts, shown with three.js. Leg angles, body motion, foot loads and voltages are played from simulation records.</td></tr></table></div>
+<h4>Run it</h4>
+<pre>pip install -e ".[dev]"
+pytest
+python experiments/e1_pyloric.py -n 3000
+python experiments/e2_e4_walking.py mismatch
+python experiments/export_web.py</pre></section>
+
+<section class="s" id="audit"><h3>What was wrong with version 1</h3>
+<p>We replayed the first version before replacing it. It did not walk, and its rhythm was not pyloric.</p>
+<div class="tw"><table><tr><th>Claim in version 1</th><th>Measured</th></tr>
+<tr><td>Walks in four directions</td><td>0.00 cm in 10 s in all four gaits with a box body; at most 0.005 cm with the original mesh</td></tr>
+<tr><td>17 joints, 16 motors</td><td>9 joints, 8 motors in the repository file. Knee commands went to the last hip motor.</td></tr>
+<tr><td>Pyloric rhythm near 1 Hz</td><td>253, 4 and 1 spikes in 2 s for AB/PD, LP and PY. Two gating equations had a sign error; correcting it gave 667, 23 and 12, still not a pyloric rhythm.</td></tr>
+<tr><td>Behaviour emerges from the circuit</td><td>Direction came from a list and a 4 s timer</td></tr></table></div></section>
+
+<section class="s refs" id="refs"><h3>References</h3><ol>
+<li>Prinz, Bucher, Marder (2004). Similar network activity from disparate circuit parameters. <a href="https://doi.org/10.1038/nn1352">Nature Neuroscience 7</a>.</li>
+<li>Bucher, Prinz, Marder (2005). Animal-to-animal variability in motor pattern production in adults and during growth. <a href="https://doi.org/10.1523/JNEUROSCI.3679-04.2005">J. Neuroscience 25</a>.</li>
+<li>Gonçalves et al. (2020). Training deep neural density estimators to identify mechanistic models of neural dynamics. eLife. Reference code: <a href="https://github.com/mackelab/pyloric">mackelab/pyloric</a>.</li>
+<li>Matsuoka (1985). Sustained oscillations generated by mutually inhibiting neurons with adaptation. Biological Cybernetics 52.</li>
+<li>Chrachri, Clarac (1990). Fictive locomotion in the fourth thoracic ganglion of the crayfish. J. Neuroscience 10.</li>
+<li>Macmillan (1975). A physiological analysis of walking in the American lobster. <a href="https://doi.org/10.1098/rstb.1975.0003">Phil. Trans. R. Soc. B 270</a>.</li>
+<li>Ayers (2004). Underwater walking. Arthropod Structure &amp; Development 33.</li>
+<li>Ayers, Witting (2007). Biomimetic approaches to the control of underwater walking machines. <a href="https://doi.org/10.1098/rsta.2006.1910">Phil. Trans. R. Soc. A 365</a>.</li>
+<li>Zhao et al. (2025). Octopod machine lobster with a central pattern generator. <a href="https://doi.org/10.3390/s25144331">Sensors 25</a>.</li>
+<li>Owaki et al. (2017). A minimal model describing hexapedal interlimb coordination: the tegotae-based approach. <a href="https://doi.org/10.3389/fnbot.2017.00029">Frontiers in Neurorobotics 11</a>.</li>
+<li>Ambe et al. (2021). Generation of direct-, retrograde-, and source-wave gaits in multi-legged locomotion. <a href="https://doi.org/10.3389/fncir.2021.706064">Frontiers in Neural Circuits 15</a>.</li>
+<li>Grabowska et al. (2015). Crustacean walking network of four ganglia. <a href="https://doi.org/10.1007/s10827-015-0559-3">J. Computational Neuroscience 39</a>.</li></ol></section>
+<footer><span>NeuroLobster, open source</span><a href="https://github.com/0xNickdev/neurolobster">Repository</a><a href="https://x.com/johnnny_0x">X</a><a href="#hero">Back to the model</a></footer>
+</article>

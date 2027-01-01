@@ -1,0 +1,48 @@
+{
+ "displacement_cm": {
+  "repository XML, box body": {
+   "forward": 0.0,
+   "backward": 0.0,
+   "turn_left": 0.0,
+   "turn_right": 0.0
+  },
+  "repository XML, original mesh": {
+   "forward": 0.005,
+   "backward": 0.005,
+   "turn_left": 0.005,
+   "turn_right": 0.001
+  },
+  "untracked local XML, original mesh": {
+   "forward": 3.271,
+   "backward": 1.327,
+   "turn_left": 4.639,
+   "turn_right": 5.109
+  }
+ },
+ "joints": {
+  "repository XML, box body": [
+   9,
+   8
+  ],
+  "repository XML, original mesh": [
+   9,
+   8
+  ],
+  "untracked local XML, original mesh": [
+   17,
+   16
+  ]
+ },
+ "stg_spikes_2s": {
+  "v1": [
+   253,
+   4,
+   1
+  ],
+  "corrected": [
+   667,
+   23,
+   12
+  ]
+ }
+}

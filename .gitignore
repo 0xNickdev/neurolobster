@@ -26,3 +26,5 @@ stg_*.py
 stg_pyloric_rhythm.png
 setup_repo.sh
 README_old.md
+.vercel
+legacy/

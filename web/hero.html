@@ -1,0 +1,44 @@
+<main class="page" id="hero">
+  <canvas id="gl" aria-label="Interactive 3D model of the simulated lobster"></canvas>
+  <svg id="leaders" aria-hidden="true"></svg>
+  <div id="tags" aria-hidden="true"></div>
+  <div class="hud">
+    <a class="logo" href="./" aria-label="NeuroLobster home"><svg viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 15c0-3 2-5 4-5s4 2 4 5v11c0 2-2 3-4 3s-4-1-4-3Z"/><path d="M17 29l-3 6h12l-3-6M16 16l-5-3M24 16l5-3M16 20l-6 1M24 20l6 1M16 24l-6 4M24 24l6 4"/><path d="M11 13C6 12 5 7 8 4c0 3 1 4 3 4 0-2 0-3-1-4 4 1 4 6 1 9ZM29 13c5-1 6-6 3-9 0 3-1 4-3 4 0-2 0-3 1-4-4 1-4 6-1 9Z"/></svg>NL-2</a>
+    <div class="head"><div class="k">NEUROMECHANICAL SIMULATION / HOMARUS AMERICANUS</div><h1>NeuroLobster<em>/</em></h1><div class="s">TWO NEURAL RHYTHMS / ONE SIMULATED BODY</div></div>
+    <div class="load"><div class="row"><span>LOAD ON FEET / SUBMERGED WEIGHT</span><b id="loadv">0%</b></div><div id="loadbar"></div><div class="row m"><span>0</span><span>100%</span><span>150%</span></div></div>
+    <div class="meta"><div>TRIAL<b>SEED 03</b></div><div>TIME<b id="rt">0.00 S</b></div><div>VIEW<b id="st"></b></div><div>SOURCE<b>RECORDED</b></div></div>
+    <div class="switch" role="group" aria-label="View mode"><button id="mT" aria-pressed="true">TOUR</button><button id="mE" aria-pressed="false">EXPLORE</button></div>
+    <div class="rulelab" style="left:27.6rem">MODEL NL-2 · REV A</div>
+    <div class="rulelab" style="right:27.6rem" id="iso"></div>
+
+    <section class="card l" id="cJet"><div class="ct"><span>PYLORIC RHYTHM</span><small>01</small></div>
+      <div class="jr"><div class="big"><span id="per">0</span><small>S PERIOD</small></div><div class="tiny">LAST 4 S</div></div>
+      <canvas id="chart"></canvas>
+      <div class="keyrow"><span><b style="background:#ff5a3c"></b>AB/PD</span><span><b style="background:#0f9d8a"></b>LP</span><span><b style="background:#3b5bdb"></b>PY</span></div></section>
+    <section class="card l" id="cPow"><div class="ct"><span>GAIT</span><small>02</small></div>
+      <div class="jr"><div class="big"><span id="spd">0</span><small>CM/S</small></div><div class="big" style="font-size:1.9rem"><span id="down">0</span> / 8</div></div>
+      <div class="foot" style="margin-top:.4rem"><span>WALKING SPEED</span><span>LEGS LOADED</span></div></section>
+    <section class="card l" id="cArm"><div class="ct"><span>FOOT LOAD</span><small>03</small></div>
+      <div class="foot" style="margin-top:.4rem"><span>L = LEFT · R = RIGHT</span><span>1 = FRONT</span></div>
+      <div id="arms"></div></section>
+
+    <section class="card r" id="cDep"><div class="ct"><span>BODY</span><small>04</small></div>
+      <div class="dep"><svg id="hor" viewBox="-50 -50 100 100" aria-hidden="true"><defs><clipPath id="hc"><circle r="47"/></clipPath></defs><circle r="47" fill="#f7fdfc" stroke="#cfe5e4"/><g clip-path="url(#hc)"><g id="hg"><rect x="-80" y="0" width="160" height="90" fill="#dcf0ee"/><line x1="-80" x2="80" stroke="#0e3a3d" stroke-width="1"/></g></g><path d="M-16 0h10l4 5 4-5h12" fill="none" stroke="#ff5a3c" stroke-width="1.8"/></svg>
+      <dl><dt>HEIGHT</dt><dd id="dd"></dd><dt>TRAVEL</dt><dd id="dv"></dd><dt>PITCH</dt><dd id="dp"></dd><dt>ROLL</dt><dd id="dr"></dd></dl></div>
+      <div class="foot" style="border-top:1px solid var(--line);padding-top:.6rem;margin-top:.7rem"><span>DIAL × 4</span><span>HEADING <b id="hold"></b></span></div></section>
+    <section class="card r" id="cAsm"><div class="ct"><span>ASSEMBLIES</span><small>05</small></div><div class="btns" id="asm"></div></section>
+    <section class="card r" id="cDis"><div class="ct"><span>DISPLAY</span><small>06</small></div><div class="btns" id="dis"></div></section>
+    <section class="card r" id="cSub"><div class="ct"><span>SUBSYSTEMS</span><small>07</small></div><div id="subs"></div></section>
+
+    <section id="win" class="card" hidden aria-live="polite"><div class="wr"><span class="ctag" id="wt"></span><button id="wx" aria-label="Close window"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8"/></svg></button></div>
+      <h2 id="wh"></h2><p id="wp"></p><canvas id="wc"></canvas><a id="wl" href="#study">Read this part of the study</a></section>
+    <div id="mode"><div class="t">NOW SHOWING</div><div class="m" id="mm">WALKING</div><div class="t" id="ms"></div></div>
+    <section class="logcard"><div class="ct"><span>RECORDED TRIAL</span><small>08</small></div>
+      <div class="lg"><button id="play" aria-label="Pause"><svg viewBox="0 0 12 12"><path id="pi" d="M2 1h3v10H2zM7 1h3v10H7z"/></svg></button>
+        <div><div class="lgh"><span>START</span><span id="msg"></span><span>END</span></div>
+        <div id="rail" role="slider" tabindex="0" aria-label="Trial time in seconds" aria-valuemin="0" aria-valuemax="25" aria-valuenow="0"><div class="b"></div><div id="fill"></div><div id="knob"></div></div>
+        <div class="sm"><span id="tc"></span><span id="hint">CLICK ANY PART TO STOP AND EXPLORE</span></div></div></div></section>
+    <div class="bot"><span>LEGS, BODY AND VOLTAGES: SIMULATION DATA &nbsp;·&nbsp; ANTENNAE, CLAWS, TAIL: POSED</span><a href="#study">READ THE STUDY ↓</a></div>
+  </div>
+  <div id="tip" hidden></div>
+</main>
